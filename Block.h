@@ -31,16 +31,10 @@ public:
             throw std::invalid_argument("Invalid block type");
         }
     };
-    int intensity() const override {
-        return intensity_;
-    }; //W
-    long long distance() const override;
-    long long time() const override {
-        return time_;
-    };
-    std::string name() const {
-        return "Bike";
-    }
+    int intensity() const override {return intensity_;}; //W
+    long long distance() const override {return 0}; // m
+    long long time() const override {return time_;}; // s
+    std::string name() const {return "Bike";}
 
 private:
     long long time_;
@@ -52,7 +46,7 @@ private:
 class Run_Block : public Block {
     //wyświetlane niech zawsze będą bmp z możliwością %hrmax
 public:
-    Run_Block(long long time, int intensity, std::string type, int HR_MAX): time_(time), intensity_(0) type_(type), HR_MAX_(HR_MAX)
+    Run_Block(long long time, int intensity, std::string type, int HR_MAX): time_(time), intensity_(0), type_(type), HR_MAX_(HR_MAX)
     {
         if (type_ == "BPM") {
             intensity_ = intensity;
@@ -62,23 +56,28 @@ public:
             throw std::invalid_argument("Invalid block type");
         }
     }
-    int intensity() const override {
-        return intensity_;
-    }; //bpm
-    long long distance() const override;
-    long long time() const override {
-        return time_;
-    };
-    std::string name() const {
-        return "Run";
-    }
-
-
+    int intensity() const override {return intensity_;}; // bpm
+    long long distance() const override {return 0}; // m
+    long long time() const override {return time_;}; // s
+    std::string name() const {return "Run";}
 private:
     long long time_;
     int intensity_;
     std::string type_;
     int HR_MAX_;
 };
+
+class Swim_Block : public Block {
+public:
+    Swim(int distance, int pace): distance_(distance), pace_(pace) {}
+
+    int intensity() const override {pace_} // s/100m
+    long long distance() const override {return distance_;} // s
+    long long time() const override {return pace_ * distance_ / 100;} // m
+    std::string name() const override {return "Swim";}
+private:
+    int distance_;
+    int pace_; // s/100m
+}
 
 #endif //PLANER_TRENINGOW_BLOK_H
