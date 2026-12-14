@@ -44,5 +44,12 @@ long long Trening::time() const {
     }
     return total_time;
 }
+long long Trening::distance() const {
+    long long total_distance = 0;
+    for (size_t i = 0; i < trening_.size(); ++i) {
+        total_distance += trening_[i]->time();
+    }
+    return total_distance;
+}
 
 

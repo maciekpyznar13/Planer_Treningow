@@ -13,13 +13,11 @@
 class Trening {
 public:
     void add(std::unique_ptr<Block> block);
-    void add_interval(std::unique_ptr<Block> hard, std::unique_ptr<Block> recovery, int reps, bool last);
+    void add_interval(const std::unique_ptr<Block>& hard, const std::unique_ptr<Block>& recovery, int reps, bool last);
     void remove_last();
     void clear_all();
-    void blocks() const;
-
     long long time() const;
-
+    long long distance() const;
 private:
     std::vector<std::unique_ptr<Block>> trening_;
 };
