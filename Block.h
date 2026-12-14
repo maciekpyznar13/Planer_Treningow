@@ -19,27 +19,27 @@ public:
 };
 
 class Bike_Block : public Block {
-    //wyświetlane niech zawsze będą waty z możliwością podawania stref lub %ftp
+    //wyświetlane niech zawsze będą waty z  %ftp
 public:
-    Bike_Block(long long time, int intensity, std::string type, int FTP): time_(time), type_(type), FTP_(FTP)
+    Bike_Block(long long time, int intensity, std::string type, int FTP): time_(time), intensity(0), type_(type), FTP_(FTP)
     {
-        if (type_ == "W")
-        {
+        if (type_ == "W") {
             intensity_ = intensity;
         } else if (type_ == "%"){
             intensity_ = FTP_ * intensity / 100;
-        } else
-        {
+        } else {
             throw std::invalid_argument("Invalid block type");
         }
     };
-    int intensity() const override;
+    int intensity() const override {
+        return intensity_;
+    }; //W
     long long distance() const override;
     long long time() const override {
         return time_;
     };
-    virtual std::string name() const override {
-        return "Bike"
+    std::string name() const {
+        return "Bike";
     }
 
 private:
@@ -47,6 +47,38 @@ private:
     int intensity_;
     std::string type_;
     int FTP_;
+};
+
+class Run_Block : public Block {
+    //wyświetlane niech zawsze będą bmp z możliwością %hrmax
+public:
+    Run_Block(long long time, int intensity, std::string type, int HR_MAX): time_(time), intensity_(0) type_(type), HR_MAX_(HR_MAX)
+    {
+        if (type_ == "BPM") {
+            intensity_ = intensity;
+        } else if (type_ == "%"){
+            intensity_ = HR_MAX_ * intensity / 100;
+        } else {
+            throw std::invalid_argument("Invalid block type");
+        }
+    }
+    int intensity() const override {
+        return intensity_;
+    }; //bpm
+    long long distance() const override;
+    long long time() const override {
+        return time_;
+    };
+    std::string name() const {
+        return "Run";
+    }
+
+
+private:
+    long long time_;
+    int intensity_;
+    std::string type_;
+    int HR_MAX_;
 };
 
 #endif //PLANER_TRENINGOW_BLOK_H
