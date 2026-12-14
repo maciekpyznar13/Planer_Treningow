@@ -7,6 +7,7 @@
 #include <utility>
 #include <string>
 #include <vector>
+#include <memory>
 
 void Trening::add(std::unique_ptr<Block> block) {
     if (!block) {
@@ -14,20 +15,21 @@ void Trening::add(std::unique_ptr<Block> block) {
     }
     trening_.push_back(std::move(block));
 }
-void Trening::add_interval(std::unique_ptr<Block> hard, std::unique_ptr<Block> recovery, int reps, bool last) {
+void Trening::add_interval(std::unique_ptr<Block> hard, std::unique_ptr<Block> recovery, const int reps, const bool last) {
     if (!hard || !recovery || reps < 1) {
         throw std::invalid_argument("Empty block or wrong reps");
     }
     for (int i = 0; i < reps - 1; ++i) {
-        trening_.push_back(std::move(hard));
-        trening_.push_back(std::move(recovery));
+        trening_.push_back(hard->clone());
+        trening_.push_back(recovery->clone());
     }
+    trening_.push_back(hard->clone());
     if (last == true) {
-        trening_.push_back(std::move(hard));
+        trening_.push_back(recovery->clone());
     }
 }
 void Trening::remove_last() {
-    if (!trening_.empty()) {
+    if (trening_.empty()) {
         throw std::invalid_argument("Trening is empty");
     }
     trening_.pop_back();
