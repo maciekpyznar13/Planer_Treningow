@@ -15,7 +15,7 @@ void Trening::add(std::unique_ptr<Block> block) {
     }
     trening_.push_back(std::move(block));
 }
-void Trening::add_interval(std::unique_ptr<Block> hard, std::unique_ptr<Block> recovery, const int reps, const bool last) {
+void Trening::add_interval(const std::unique_ptr<Block>& hard, const std::unique_ptr<Block>& recovery, int reps, bool last) {
     if (!hard || !recovery || reps < 1) {
         throw std::invalid_argument("Empty block or wrong reps");
     }
@@ -44,4 +44,5 @@ long long Trening::time() const {
     }
     return total_time;
 }
+
 
