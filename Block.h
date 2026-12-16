@@ -73,7 +73,7 @@ private:
     int HR_MAX_;
 };
 
-class Swim_Block : public Block {
+/*class Swim_Block : public Block {
 public:
     Swim_Block(int distance, int pace): distance_(distance), pace_(pace) {}
 
@@ -85,6 +85,6 @@ public:
 private:
     int distance_;
     int pace_; // s/100m
-};
+};*/
 
 #endif //PLANER_TRENINGOW_BLOK_H
