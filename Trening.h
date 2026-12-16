@@ -8,6 +8,7 @@
 #include <vector>
 #include <string>
 #include <memory>
+#include <fstream>
 
 
 class Trening {
@@ -18,6 +19,8 @@ public:
     void clear_all();
     long long time() const;
     long long distance() const;
+    void blocks() const;
+    void save_svg(const std::string& filename) const;
 private:
     std::vector<std::unique_ptr<Block>> trening_;
 };
