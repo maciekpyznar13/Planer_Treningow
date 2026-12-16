@@ -18,6 +18,7 @@ public:
     virtual long long time() const = 0;
     virtual std::string name() const = 0;
     virtual std::unique_ptr<Block> clone() const = 0;
+    virtual int zone() const = 0;
 };
 
 class Bike_Block : public Block {
@@ -37,10 +38,8 @@ public:
     long long distance() const override {return 0;}; // m
     long long time() const override {return time_;}; // s
     std::string name() const override {return "Bike";}
-    std::unique_ptr<Block> clone() const override {
-        return std::make_unique<Bike_Block>(*this);
-    }
-
+    std::unique_ptr<Block> clone() const override {return std::make_unique<Bike_Block>(*this);}
+    int zone() const override;
 private:
     long long time_;
     int intensity_;
@@ -65,9 +64,8 @@ public:
     long long distance() const override {return 0;}; // m
     long long time() const override {return time_;}; // s
     std::string name() const override {return "Run";}
-    std::unique_ptr<Block> clone() const override {
-        return std::make_unique<Run_Block>(*this);
-    }
+    std::unique_ptr<Block> clone() const override {return std::make_unique<Run_Block>(*this);}
+    int zone() const override;
 private:
     long long time_;
     int intensity_;
@@ -83,9 +81,7 @@ public:
     long long distance() const override {return distance_;} // s
     long long time() const override {return pace_ * distance_ / 100;} // m
     std::string name() const override {return "Swim";}
-    std::unique_ptr<Block> clone() const override {
-        return std::make_unique<Swim_Block>(*this);
-    }
+    std::unique_ptr<Block> clone() const override {return std::make_unique<Swim_Block>(*this);}
 private:
     int distance_;
     int pace_; // s/100m
